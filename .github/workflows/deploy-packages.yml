@@ -34,4 +34,5 @@ jobs:
           publish: bun run release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm publish authenticates via OIDC (npm trusted publishing), so no NPM_TOKEN is needed.
+          # Requires npm >= 11.5.1 (bundled with Node.js 26) and the `id-token: write` permission above.
