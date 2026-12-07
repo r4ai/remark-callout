@@ -39,6 +39,9 @@
     "turbo": "2.11.13",
     "typescript": "5.9.3"
   },
+  "overrides": {
+    "katex": "0.19.1"
+  },
   "packageManager": "bun@1.4.5",
   "trustedDependencies": [
     "@biomejs/biome",
