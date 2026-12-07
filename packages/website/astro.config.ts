@@ -3,24 +3,17 @@ import mdx from "@astrojs/mdx"
 import react from "@astrojs/react"
 import { type Options as RemarkCalloutOptions, remarkCallout } from "@r4ai/remark-callout"
 import tailwindcss from "@tailwindcss/vite"
-import type { AstroUserConfig } from "astro"
 import { defineConfig } from "astro/config"
 import rehypeKatex from "rehype-katex"
 import remarkMath from "remark-math"
 import metadata from "./src/lib/metadata"
-
-type AstroVitePlugins = NonNullable<AstroUserConfig["vite"]>["plugins"]
-const tailwindPlugin = [tailwindcss()] as unknown as AstroVitePlugins
 
 // https://astro.build/config
 export default defineConfig({
   site: metadata.site,
   base: metadata.base,
   vite: {
-    // NOTE: Temporary cast for Vite type-instance mismatch between Astro and @tailwindcss/vite.
-    // Ref: https://github.com/withastro/astro/issues/14030
-    // Ref: https://github.com/tailwindlabs/tailwindcss/issues/18802
-    plugins: tailwindPlugin,
+    plugins: [tailwindcss()],
     ssr: {
       noExternal: ["@r4ai/remark-callout"],
     },
