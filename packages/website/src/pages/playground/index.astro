@@ -1,9 +1,9 @@
 ---
+import { codeToHtml } from "shiki"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import meta from "@/lib/metadata"
-import { codeToHtml } from "shiki"
-import { Playground } from "./_Playground"
 import style from "./_callout.css?raw"
+import { Playground } from "./_Playground"
 
 const highlightedCss = await codeToHtml(style, {
   lang: "css",

@@ -1,3 +1,8 @@
 {
-  "extends": "../../tsconfig.json"
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // `@tsconfig/node16` sets `types: ["node"]`, which makes TypeDoc document Node's globals (URL, Blob, ...)
+    // as internal types of the API reference. Use the Bun types instead, as before.
+    "types": ["bun"]
+  }
 }

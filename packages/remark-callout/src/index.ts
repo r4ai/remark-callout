@@ -1,9 +1,9 @@
 export {
   type Callout,
-  type Options,
+  defaultOptions,
   type NodeOptions,
   type NodeOptionsWithChildren,
-  defaultOptions,
+  type Options,
   remarkCallout,
   remarkCallout as default,
 } from "./plugin.js";

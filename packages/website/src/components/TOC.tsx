@@ -1,7 +1,7 @@
-import { cn } from "@/lib/utils"
 import type { MarkdownHeading } from "astro"
 import { type ComponentPropsWithoutRef, type FC, useEffect } from "react"
 import { tv } from "tailwind-variants"
+import { cn } from "@/lib/utils"
 
 export type TOCProps = ComponentPropsWithoutRef<"div"> & {
   headings: MarkdownHeading[]
