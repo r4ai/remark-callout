@@ -21,7 +21,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "15.1.12",
-    "@r4ai/remark-callout": "^0.6.2",
+    "@r4ai/remark-callout": "^0.6.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "@types/mdx": "^2.0.14",

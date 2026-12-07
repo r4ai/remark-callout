@@ -1,5 +1,13 @@
 # @r4ai/remark-callout
 
+## 0.6.3
+
+### Patch Changes
+
+- [#446](https://github.com/r4ai/remark-callout/pull/446) [`1ac4527`](https://github.com/r4ai/remark-callout/commit/1ac45275f548cb9855ad8456a1956a19d1716abc) Thanks [@r4ai](https://github.com/r4ai)! - Bump `defu` to `^6.1.7` to pick up the prototype pollution fix released in 6.1.5.
+
+- [#439](https://github.com/r4ai/remark-callout/pull/439) [`0b42e22`](https://github.com/r4ai/remark-callout/commit/0b42e22151a5b3a2cd553304892543f076cde53f) Thanks [@r4ai](https://github.com/r4ai)! - Do not render an empty `<p></p>` at the start of the callout body when the body begins in a following block (after a blank `>` line, or with a list, code block, or heading)
+
 ## 0.6.2
 
 ### Patch Changes
