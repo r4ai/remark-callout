@@ -24,6 +24,11 @@
       "allowedVersions": "<7"
     },
     {
+      "description": "Update the website's katex together with the root `overrides` entry that keeps rehype-katex and remark-math on the same version",
+      "matchPackageNames": ["katex"],
+      "groupName": "katex"
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
