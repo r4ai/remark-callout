@@ -348,7 +348,7 @@ export const remarkCallout: Plugin<[Options?], mdast.Root> = (_options) => {
         ...node.data,
         hName: options.root(calloutData).tagName,
         hProperties: {
-          // @ts-ignore error TS2339: Property 'hProperties' does not exist on type 'BlockquoteData'.
+          // @ts-expect-error error TS2339: Property 'hProperties' does not exist on type 'BlockquoteData'.
           ...node.data?.hProperties,
           ...options.root(calloutData).properties,
         },
@@ -460,7 +460,10 @@ export const remarkCallout: Plugin<[Options?], mdast.Root> = (_options) => {
 
       // Add body and title to callout root node children
       node.children = [titleNode];
-      if (bodyNode.length > 1 || bodyNode[0].children.length > 0) {
+      if (bodyNode[0].children.length === 0) {
+        bodyNode.shift(); // Remove the empty placeholder paragraph
+      }
+      if (bodyNode.length > 0) {
         node.children.push({
           type: "blockquote",
           data: {

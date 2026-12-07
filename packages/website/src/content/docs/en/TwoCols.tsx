@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils"
 import type { FC, ReactNode } from "react"
+import { cn } from "@/lib/utils"
 import "./TwoCols.css"
 
 type TwoColsProps = {

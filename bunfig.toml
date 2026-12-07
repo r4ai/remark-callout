@@ -1,0 +1,5 @@
+[install]
+# Supply-chain hardening: refuse package versions published less than 7 days ago.
+# Most malicious releases are detected and unpublished within this window.
+# Lifecycle scripts of dependencies only run for packages listed in `trustedDependencies` (package.json).
+minimumReleaseAge = 604800 # seconds (7 days)

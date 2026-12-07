@@ -1,4 +1,3 @@
-import { cn, tw } from "@/lib/utils"
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -9,6 +8,7 @@ import {
   RocketIcon,
 } from "@radix-ui/react-icons"
 import type { FC, ReactNode } from "react"
+import { cn, tw } from "@/lib/utils"
 
 type Callout = {
   label: string

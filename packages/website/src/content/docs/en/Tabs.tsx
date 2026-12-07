@@ -1,5 +1,5 @@
-import { Tabs as ShadcnTabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import type { FC, ReactNode } from "react"
+import { Tabs as ShadcnTabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export type TabsProps = {
   [key: string]: ReactNode

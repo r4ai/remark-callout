@@ -1,4 +1,6 @@
 import type { CollectionEntry } from "astro:content"
+import type { FC } from "react"
+import { Fragment } from "react"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,8 +9,6 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import metadata from "@/lib/metadata"
-import { Fragment } from "react"
-import type { FC } from "react"
 
 export type _BreadcrumbProps = {
   entry: CollectionEntry<"docs">
