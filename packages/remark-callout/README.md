@@ -109,7 +109,7 @@ yields:
    });
    ```
 
-   On Astro 6 and earlier, pass the plugin to `markdown.remarkPlugins` instead (no need to install `@astrojs/markdown-remark`).
+   `markdown.processor` is available since Astro 6.4. On Astro 6.3 and earlier, pass the plugin to `markdown.remarkPlugins` instead (no need to install `@astrojs/markdown-remark`).
 
    Note: This plugin works fine in MDX files as well. For instructions on how to use MDX with Astro, see [@astrojs/mdx](https://docs.astro.build/en/guides/integrations-guide/mdx/).
 
