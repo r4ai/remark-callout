@@ -1,36 +1,17 @@
+import { fileURLToPath } from "node:url";
 import mdx from "@next/mdx";
-import remarkCallout from "@r4ai/remark-callout";
+
+// Turbopack (the default bundler since Next.js 16) can only pass serializable
+// options to remark/rehype plugins, so remark-callout is configured in a
+// separate module and referenced by its path.
+// See https://nextjs.org/docs/app/guides/mdx#using-plugins-with-turbopack
+const remarkCalloutPath = fileURLToPath(
+  new URL("./remark-callout.config.mjs", import.meta.url),
+);
 
 const withMDX = mdx({
   options: {
-    remarkPlugins: [
-      [
-        remarkCallout,
-        {
-          root: (callout) => {
-            return {
-              tagName: "callout-root",
-              properties: {
-                type: callout.type,
-                isFoldable: callout.isFoldable.toString(),
-                defaultFolded: callout.defaultFolded?.toString(),
-              },
-            };
-          },
-          title: (callout) => ({
-            tagName: "callout-title",
-            properties: {
-              type: callout.type,
-              isFoldable: callout.isFoldable.toString(),
-            },
-          }),
-          body: (callout) => ({
-            tagName: "callout-body",
-            properties: {},
-          }),
-        },
-      ],
-    ],
+    remarkPlugins: [[remarkCalloutPath]],
     rehypePlugins: [],
   },
 });
