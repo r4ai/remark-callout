@@ -252,6 +252,26 @@ describe("remarkCallout", () => {
     expect(calloutBody).toBe(null);
   });
 
+  test.each([
+    ["blank line", "> [!note] title here\n>\n> body here", "p"],
+    ["list", "> [!note] title here\n> - item 1\n> - item 2", "ul"],
+    ["code block", "> [!note] title here\n> ```\n> code\n> ```", "pre"],
+    ["heading", "> [!note] title here\n> # heading", "h1"],
+  ])(
+    "callout body starting with %s has no empty paragraph",
+    async (_, md, firstTag) => {
+      const { html } = await process(md);
+      const doc = parser.parseFromString(html, "text/html");
+
+      const calloutBody = doc.querySelector(
+        "[data-callout] [data-callout-body]",
+      );
+      expect(calloutBody).not.toBe(null);
+      expect(calloutBody?.children[0].tagName.toLowerCase()).toBe(firstTag);
+      expect(calloutBody?.querySelector("p:empty")).toBe(null);
+    },
+  );
+
   test("callout without title and body", async () => {
     const md = dedent`
       > [!note]
