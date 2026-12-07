@@ -13,6 +13,12 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "Keep @types/node of the published packages close to the minimum supported Node.js version (engines.node)",
+      "matchPackageNames": ["@types/node"],
+      "matchFileNames": ["packages/remark-callout/package.json", "packages/remark-typedoc-astro-link/package.json"],
+      "allowedVersions": "<21"
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
