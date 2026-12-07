@@ -252,6 +252,66 @@ describe("remarkCallout", () => {
     expect(calloutBody).toBe(null);
   });
 
+  test.each([
+    {
+      name: "blank line",
+      md: dedent`
+        > [!note] title here
+        >
+        > body here
+      `,
+      expectedTags: ["p"],
+      firstText: "body here",
+    },
+    {
+      name: "list",
+      md: dedent`
+        > [!note] title here
+        > - item 1
+        > - item 2
+      `,
+      expectedTags: ["ul"],
+      firstText: "item 1",
+    },
+    {
+      name: "code block",
+      md: dedent`
+        > [!note] title here
+        > \`\`\`
+        > code
+        > \`\`\`
+      `,
+      expectedTags: ["pre"],
+      firstText: "code",
+    },
+    {
+      name: "heading",
+      md: dedent`
+        > [!note] title here
+        > # heading
+      `,
+      expectedTags: ["h1"],
+      firstText: "heading",
+    },
+  ])(
+    "callout body starting with $name has no empty paragraph",
+    async ({ md, expectedTags, firstText }) => {
+      const { html } = await process(md);
+      const doc = parser.parseFromString(html, "text/html");
+
+      const calloutBody = doc.querySelector(
+        "[data-callout] [data-callout-body]",
+      );
+      expect(calloutBody).not.toBe(null);
+      // The body must contain exactly the block(s) from the markdown, with no leading empty <p>
+      const children = Array.from(calloutBody?.children ?? []);
+      expect(children.map((c) => c.tagName.toLowerCase())).toEqual(
+        expectedTags,
+      );
+      expect(children[0].textContent).toContain(firstText);
+    },
+  );
+
   test("callout without title and body", async () => {
     const md = dedent`
       > [!note]
