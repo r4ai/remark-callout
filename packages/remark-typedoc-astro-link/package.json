@@ -55,7 +55,6 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "defu": "^6.1.7",
     "unist-util-visit": "^5.0.0"
   }
 }
