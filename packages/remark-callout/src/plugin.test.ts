@@ -260,7 +260,8 @@ describe("remarkCallout", () => {
         >
         > body here
       `,
-      firstTag: "p",
+      expectedTags: ["p"],
+      firstText: "body here",
     },
     {
       name: "list",
@@ -269,7 +270,8 @@ describe("remarkCallout", () => {
         > - item 1
         > - item 2
       `,
-      firstTag: "ul",
+      expectedTags: ["ul"],
+      firstText: "item 1",
     },
     {
       name: "code block",
@@ -279,7 +281,8 @@ describe("remarkCallout", () => {
         > code
         > \`\`\`
       `,
-      firstTag: "pre",
+      expectedTags: ["pre"],
+      firstText: "code",
     },
     {
       name: "heading",
@@ -287,11 +290,12 @@ describe("remarkCallout", () => {
         > [!note] title here
         > # heading
       `,
-      firstTag: "h1",
+      expectedTags: ["h1"],
+      firstText: "heading",
     },
   ])(
     "callout body starting with $name has no empty paragraph",
-    async ({ md, firstTag }) => {
+    async ({ md, expectedTags, firstText }) => {
       const { html } = await process(md);
       const doc = parser.parseFromString(html, "text/html");
 
@@ -299,8 +303,12 @@ describe("remarkCallout", () => {
         "[data-callout] [data-callout-body]",
       );
       expect(calloutBody).not.toBe(null);
-      expect(calloutBody?.children[0].tagName.toLowerCase()).toBe(firstTag);
-      expect(calloutBody?.querySelector("p:empty")).toBe(null);
+      // The body must contain exactly the block(s) from the markdown, with no leading empty <p>
+      const children = Array.from(calloutBody?.children ?? []);
+      expect(children.map((c) => c.tagName.toLowerCase())).toEqual(
+        expectedTags,
+      );
+      expect(children[0].textContent).toContain(firstText);
     },
   );
 
