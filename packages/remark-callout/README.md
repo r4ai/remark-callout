@@ -80,29 +80,36 @@ yields:
 
 ### Astro
 
-1. Install the plugin:
+1. Install the plugin and `@astrojs/markdown-remark`:
 
    ```sh
-   npm install @r4ai/remark-callout
+   npm install @r4ai/remark-callout @astrojs/markdown-remark
    ```
+
+   Since Astro 7, the default Markdown processor no longer runs remark plugins, so the remark-based processor from `@astrojs/markdown-remark` is required.
 
 2. Add `@r4ai/remark-callout` to remark plugins in your astro config file (e.g. `astro.config.ts`):
 
    ```ts
    // astro.config.ts
+   import { unified } from "@astrojs/markdown-remark";
    import remarkCallout from "@r4ai/remark-callout";
 
    export default defineConfig({
      // ...
      markdown: {
        // ...
-       remarkPlugins: [
-         // ...
-         remarkCallout,
-       ],
+       processor: unified({
+         remarkPlugins: [
+           // ...
+           remarkCallout,
+         ],
+       }),
      },
    });
    ```
+
+   On Astro 6 and earlier, pass the plugin to `markdown.remarkPlugins` instead (no need to install `@astrojs/markdown-remark`).
 
    Note: This plugin works fine in MDX files as well. For instructions on how to use MDX with Astro, see [@astrojs/mdx](https://docs.astro.build/en/guides/integrations-guide/mdx/).
 
@@ -152,34 +159,37 @@ yields:
 
    ```ts
    // astro.config.ts
+   import { unified } from "@astrojs/markdown-remark";
    import { remarkCallout } from "@r4ai/remark-callout";
 
    export default defineConfig({
      // ...
      markdown: {
        // ...
-       remarkPlugins: [
-         // ...
-         [
-           remarkCallout,
-           {
-             root: (callout) => ({
-               tagName: "callout",
-               properties: {
-                 calloutType: callout.type,
-                 isFoldable: String(callout.isFoldable),
-               },
-             }),
-             title: (callout) => ({
-               tagName: "callout-title",
-               properties: {
-                 calloutType: callout.type,
-                 isFoldable: String(callout.isFoldable),
-               },
-             }),
-           },
+       processor: unified({
+         remarkPlugins: [
+           // ...
+           [
+             remarkCallout,
+             {
+               root: (callout) => ({
+                 tagName: "callout",
+                 properties: {
+                   calloutType: callout.type,
+                   isFoldable: String(callout.isFoldable),
+                 },
+               }),
+               title: (callout) => ({
+                 tagName: "callout-title",
+                 properties: {
+                   calloutType: callout.type,
+                   isFoldable: String(callout.isFoldable),
+                 },
+               }),
+             },
+           ],
          ],
-       ],
+       }),
      },
    });
    ```
