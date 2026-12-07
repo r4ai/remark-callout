@@ -253,13 +253,45 @@ describe("remarkCallout", () => {
   });
 
   test.each([
-    ["blank line", "> [!note] title here\n>\n> body here", "p"],
-    ["list", "> [!note] title here\n> - item 1\n> - item 2", "ul"],
-    ["code block", "> [!note] title here\n> ```\n> code\n> ```", "pre"],
-    ["heading", "> [!note] title here\n> # heading", "h1"],
+    {
+      name: "blank line",
+      md: dedent`
+        > [!note] title here
+        >
+        > body here
+      `,
+      firstTag: "p",
+    },
+    {
+      name: "list",
+      md: dedent`
+        > [!note] title here
+        > - item 1
+        > - item 2
+      `,
+      firstTag: "ul",
+    },
+    {
+      name: "code block",
+      md: dedent`
+        > [!note] title here
+        > \`\`\`
+        > code
+        > \`\`\`
+      `,
+      firstTag: "pre",
+    },
+    {
+      name: "heading",
+      md: dedent`
+        > [!note] title here
+        > # heading
+      `,
+      firstTag: "h1",
+    },
   ])(
-    "callout body starting with %s has no empty paragraph",
-    async (_, md, firstTag) => {
+    "callout body starting with $name has no empty paragraph",
+    async ({ md, firstTag }) => {
       const { html } = await process(md);
       const doc = parser.parseFromString(html, "text/html");
 
