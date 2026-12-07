@@ -24,7 +24,7 @@
       "allowedVersions": "<7"
     },
     {
-      "description": "Update the website's katex together with the root `overrides` entry that keeps rehype-katex and remark-math on the same version",
+      "description": "Explicitly keep the website's katex and the root `overrides` entry (which keeps rehype-katex and remark-math on the same version) in one update; Renovate already does this by default for the same package name",
       "matchPackageNames": ["katex"],
       "groupName": "katex"
     },
