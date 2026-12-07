@@ -28,7 +28,6 @@ const html = code
     "scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-thin scrollbar-track-transparent scrollbar-thumb-zinc-200 hover:scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 hover:dark:scrollbar-thumb-zinc-700/60",
     className,
   )}
-  set:html={html}
 >
-  <pre class="shiki"><slot /></pre>
+  {html ? <Fragment set:html={html} /> : <pre class="shiki"><slot /></pre>}
 </div>
