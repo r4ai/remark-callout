@@ -49,7 +49,7 @@
       "name": "@r4ai/remark-callout",
       "version": "0.6.2",
       "dependencies": {
-        "defu": "^6.1.4",
+        "defu": "^6.1.7",
         "unist-util-visit": "^5.0.0",
       },
       "devDependencies": {
@@ -82,7 +82,7 @@
       "name": "remark-typedoc-astro-link",
       "version": "0.0.0",
       "dependencies": {
-        "defu": "^6.1.4",
+        "defu": "^6.1.7",
         "unist-util-visit": "^5.0.0",
       },
       "devDependencies": {
@@ -1062,7 +1062,7 @@
 
     "define-properties": ["define-properties@1.2.1", "", { "dependencies": { "define-data-property": "^1.0.1", "has-property-descriptors": "^1.0.0", "object-keys": "^1.1.1" } }, "sha512-8QmQKqEASLd5nx0U1B1okLElbUuuttJ/AnYmRXbbbGDWh6uS208EjD4Xqq/I9wK7u0v6O08XhTWnt5XtEbR6Dg=="],
 
-    "defu": ["defu@6.1.4", "", {}, "sha512-mEQCMmwJu317oSz8CwdIOdwf3xMif1ttiM8LTufzc3g6kR+9Pe236twL8j3IYT1F7GfRgGcW6MWxzZjLIkuHIg=="],
+    "defu": ["defu@6.1.7", "", {}, "sha512-7z22QmUWiQ/2d0KkdYmANbRUVABpZ9SNYyH5vx6PZ+nE5bcC0l7uFvEfHlyld/HcGBFTL536ClDt3DEcSlEJAQ=="],
 
     "dequal": ["dequal@2.0.3", "", {}, "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA=="],
 
