@@ -34,6 +34,6 @@
     "postcss": "^8.5.34",
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5"
+    "typescript": "^6.0.3"
   }
 }
