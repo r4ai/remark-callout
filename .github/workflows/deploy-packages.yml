@@ -32,6 +32,3 @@ jobs:
         with:
           # This expects you to have a script called release which does a build for your packages and calls changeset publish
           publish-script: bun run release
-        # github-token defaults to the workflow's GITHUB_TOKEN.
-        # npm publish authenticates via OIDC (npm trusted publishing), so no NPM_TOKEN is needed.
-        # Requires npm >= 11.5.1 (bundled with Node.js 26) and the `id-token: write` permission above.
