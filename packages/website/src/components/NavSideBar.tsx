@@ -1,6 +1,6 @@
+import type { ComponentPropsWithoutRef, FC } from "react"
 import metadata from "@/lib/metadata"
 import { cn } from "@/lib/utils"
-import type { ComponentPropsWithoutRef, FC } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion"
 
 export type FileNode = {

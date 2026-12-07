@@ -1,11 +1,11 @@
 ---
+import { PaintbrushIcon, Settings2Icon } from "lucide-react"
 import { Callout } from "@/components/Callout"
 import CodeBlock from "@/components/CodeBlock.astro"
 import { FeatureCard } from "@/components/FeatureCard"
 import { InlineMath } from "@/components/Math"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import meta from "@/lib/metadata"
-import { PaintbrushIcon, Settings2Icon } from "lucide-react"
 ---
 
 <BaseLayout activeSlug="/" title={meta.name}>
@@ -70,23 +70,15 @@ import { PaintbrushIcon, Settings2Icon } from "lucide-react"
               <InlineMath tex="\\mu" /> is additive.
             </li>
             <li class="mt-2">
-              <InlineMath
-                tex="\\displaystyle A_{n} \\uparrow \\implies \\mu \\left( \\bigcup_{i=1}^{\\infty} A_{i} \\right) = \\lim_{ n \\to \\infty } \\mu(A_{n})"
-              />
+              <InlineMath tex="\\displaystyle A_{n} \\uparrow \\implies \\mu \\left( \\bigcup_{i=1}^{\\infty} A_{i} \\right) = \\lim_{ n \\to \\infty } \\mu(A_{n})" />
             </li>
             <li class="mt-4">
-              <InlineMath
-                tex="[~A_{n} \\downarrow ~ \\land ~~ \\exists n \\in \\mathbb{N};\\ \\mu(A_{n}) < +\\infty ~]"
-              />
+              <InlineMath tex="[~A_{n} \\downarrow ~ \\land ~~ \\exists n \\in \\mathbb{N};\\ \\mu(A_{n}) < +\\infty ~]" />
               <br />
-              <InlineMath
-                tex="\\implies \\mu \\left( \\bigcap_{n=1}^{\\infty}A_{n} \\right) = \\lim_{ n \\to \\infty }\\mu(A_{n})"
-              />
+              <InlineMath tex="\\implies \\mu \\left( \\bigcap_{n=1}^{\\infty}A_{n} \\right) = \\lim_{ n \\to \\infty }\\mu(A_{n})" />
             </li>
             <li class="mt-4">
-              <InlineMath
-                tex="\\displaystyle\\mu \\left( \\bigcup_{n=1}^{\\infty} A_{n} \\right) \\leq \\sum_{n=1}^{\\infty}\\mu(A_{n})"
-              />
+              <InlineMath tex="\\displaystyle\\mu \\left( \\bigcup_{n=1}^{\\infty} A_{n} \\right) \\leq \\sum_{n=1}^{\\infty}\\mu(A_{n})" />
             </li>
           </ol>
         </sl>

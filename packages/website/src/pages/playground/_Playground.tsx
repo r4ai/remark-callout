@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils"
 import Editor from "@monaco-editor/react"
 import remarkCallout, { defaultOptions } from "@r4ai/remark-callout"
 import dedent from "dedent"
@@ -12,6 +11,7 @@ import remarkParse from "remark-parse"
 import remarkRehype from "remark-rehype"
 import { codeToHtml } from "shiki/bundle/web"
 import { unified } from "unified"
+import { cn } from "@/lib/utils"
 import "./_callout.css"
 
 type PlaygroundProps = {
@@ -121,7 +121,7 @@ const Tab: FC<TabProps> = ({ tabs, defaultTab }) => {
       <div
         className={cn(
           "h-full grow overflow-auto border bg-zinc-50 dark:bg-zinc-900/75",
-          "scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-thin scrollbar-track-transparent scrollbar-thumb-zinc-200 hover:scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 hover:dark:scrollbar-thumb-zinc-700/60",
+          "scrollbar-thumb-rounded-full scrollbar-track-rounded-full scrollbar-thin scrollbar-thumb-zinc-200 scrollbar-track-transparent hover:scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-800 hover:dark:scrollbar-thumb-zinc-700/60",
         )}
       >
         {tabs[tab]}

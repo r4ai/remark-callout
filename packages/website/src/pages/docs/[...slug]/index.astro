@@ -1,14 +1,14 @@
 ---
-import { getCollection, render } from "astro:content"
 import type { CollectionEntry } from "astro:content"
+import { getCollection, render } from "astro:content"
+import type { GetStaticPaths } from "astro"
+import { twMerge } from "tailwind-merge"
 import { CalloutBody, CalloutRoot, CalloutTitle } from "@/components/Callout"
 import CodeBlock from "@/components/CodeBlock.astro"
 import { NavSideBar } from "@/components/NavSideBar"
 import { TOC } from "@/components/TOC"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import meta from "@/lib/metadata"
-import type { GetStaticPaths } from "astro"
-import { twMerge } from "tailwind-merge"
 import { DocsBreadcrumb } from "./_Breadcrumb"
 
 export const getStaticPaths = (async () => {

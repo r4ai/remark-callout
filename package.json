@@ -29,17 +29,17 @@
     "changeset": "changeset"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
-    "@changesets/changelog-github": "0.5.1",
-    "@changesets/cli": "2.30.0",
-    "@tsconfig/node16": "16.1.8",
-    "@types/bun": "1.3.14",
-    "lefthook": "1.13.6",
-    "rimraf": "6.1.3",
-    "turbo": "2.8.20",
+    "@biomejs/biome": "2.6.9",
+    "@changesets/changelog-github": "2.0.0",
+    "@changesets/cli": "3.1.0",
+    "@tsconfig/node16": "16.1.10",
+    "@types/bun": "1.4.5",
+    "lefthook": "2.2.4",
+    "rimraf": "6.1.4",
+    "turbo": "2.11.13",
     "typescript": "5.9.3"
   },
-  "packageManager": "bun@1.0.30",
+  "packageManager": "bun@1.3.14",
   "trustedDependencies": [
     "@biomejs/biome",
     "esbuild",
