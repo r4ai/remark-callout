@@ -19,6 +19,11 @@
       "allowedVersions": "<21"
     },
     {
+      "description": "TypeScript 7 ships no JS API yet, which typedoc, @astrojs/check and typescript-eslint require",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
