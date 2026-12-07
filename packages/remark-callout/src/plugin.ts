@@ -1,4 +1,3 @@
-import { defu } from "defu";
 import type * as hast from "hast";
 import type * as mdast from "mdast";
 import type { Plugin } from "unified";
@@ -283,11 +282,10 @@ export const defaultOptions: Required<Options> = {
   onUnknownCallout: () => undefined,
 };
 
-const initOptions = (options?: Options) => {
-  const defaultedOptions = defu(options, defaultOptions);
-
-  return Object.fromEntries(
-    Object.entries(defaultedOptions).map(([key, value]) => {
+const initOptions = (options?: Options) =>
+  Object.fromEntries(
+    Object.entries(defaultOptions).map(([key, defaultValue]) => {
+      const value = options?.[key as keyof Options] ?? defaultValue;
       if (
         ["root", "title", "titleInner", "body", "icon", "foldIcon"].includes(
           key,
@@ -300,7 +298,6 @@ const initOptions = (options?: Options) => {
       return [key, value];
     }),
   ) as Required<Callable<Options>>;
-};
 
 /**
  * A remark plugin to parse callout syntax.

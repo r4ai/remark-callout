@@ -1,4 +1,3 @@
-import { defu } from "defu";
 import type * as mdast from "mdast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
@@ -27,7 +26,10 @@ export const defaultOptions: Required<Options> = {
 export const remarkTypedocAstroLink: Plugin<[Options?], mdast.Root> = (
   _options,
 ) => {
-  const options = defu(_options, defaultOptions);
+  const options: Required<Options> = {
+    urlMatcher: _options?.urlMatcher ?? defaultOptions.urlMatcher,
+    urlTransformer: _options?.urlTransformer ?? defaultOptions.urlTransformer,
+  };
 
   return (tree) => {
     visit(tree, "link", (node) => {

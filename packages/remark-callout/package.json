@@ -57,7 +57,6 @@
   },
   "peerDependencies": {},
   "dependencies": {
-    "defu": "^6.1.7",
     "unist-util-visit": "^5.0.0"
   },
   "devDependencies": {
