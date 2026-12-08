@@ -13,6 +13,22 @@
       "minimumReleaseAge": "7 days"
     },
     {
+      "description": "Keep @types/node of the published packages close to the minimum supported Node.js version (engines.node)",
+      "matchPackageNames": ["@types/node"],
+      "matchFileNames": ["packages/remark-callout/package.json", "packages/remark-typedoc-astro-link/package.json"],
+      "allowedVersions": "<21"
+    },
+    {
+      "description": "TypeScript 7 ships no JS API yet, which typedoc, @astrojs/check and typescript-eslint require",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Explicitly keep the website's katex and the root `overrides` entry (which keeps rehype-katex and remark-math on the same version) in one update; Renovate already does this by default for the same package name",
+      "matchPackageNames": ["katex"],
+      "groupName": "katex"
+    },
+    {
       "matchUpdateTypes": ["minor", "patch"],
       "matchCurrentVersion": "!/^0/",
       "automerge": true
