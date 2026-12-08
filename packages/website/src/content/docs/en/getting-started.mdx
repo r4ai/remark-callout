@@ -137,11 +137,11 @@ Callout body can include any block element.
     > - item 2
     >
     > ```js
-    > console.log("Hello, World!")
+    > console.log("Hello, World!");
     > ```
     >
     > $$
-    > \forall \epsilon > 0, \exists \delta > 0 \text{ s.t. } |x - a| < \delta \Rightarrow |f(x) - b| <div \epsilon
+    > \forall \epsilon > 0, \exists \delta > 0 \text{ s.t. } |x - a| < \delta \Rightarrow |f(x) - b| < \epsilon
     > $$
     >
     > > Done is better than perfect.
@@ -178,11 +178,7 @@ Callout body can include any block element.
               <li>item 2</li>
             </ul>
             <pre><code class="language-js">console.log("Hello, World!");</code></pre>
-            <div class="math math-display">
-              <div class="math-display">
-                <span class="math" style="display: none;">\forall \epsilon &gt; 0, \exists \delta &gt; 0 \text{ s.t. } |x - a| &lt; \delta \Rightarrow |f(x) - b| &lt; \epsilon</span>
-              </div>
-            </div>
+            <pre><code class="language-math math-display">\forall \epsilon &gt; 0, \exists \delta &gt; 0 \text{ s.t. } |x - a| &lt; \delta \Rightarrow |f(x) - b| &lt; \epsilon</code></pre>
             <blockquote>
               <p>Done is better than perfect.</p>
             </blockquote>
@@ -203,10 +199,10 @@ Callouts can also be nested recursively.
     > [!note]
     > Nested callout
     >
-    > > [!info]
+    > > [!important]
     > > Further nested callout
     > >
-    > > > [!warning]
+    > > > [!caution]
     > > > Even further nested callout
     ```
   </div>
@@ -220,21 +216,20 @@ Callouts can also be nested recursively.
         > > Further nested callout
         > >
         > > > [!caution]
-        > > > Even further
-        nested callout
+        > > > Even further nested callout
       </div>
       <div slot="Code">
         ```html
         <div data-callout data-callout-type="note">
-          <div data-callout-title></div>
+          <div data-callout-title>Note</div>
           <div data-callout-body>
             <p>Nested callout</p>
             <div data-callout data-callout-type="important">
-              <div data-callout-title></div>
+              <div data-callout-title>Important</div>
               <div data-callout-body>
                 <p>Further nested callout</p>
                 <div data-callout data-callout-type="caution">
-                  <div data-callout-title></div>
+                  <div data-callout-title>Caution</div>
                   <div data-callout-body>
                     <p>Even further nested callout</p>
                   </div>

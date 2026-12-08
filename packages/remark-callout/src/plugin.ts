@@ -14,7 +14,7 @@ export type Options = {
    *   tagName: callout.isFoldable ? "details" : "div",
    *   properties: {
    *     dataCallout: true,
-   *     dataCalloutType: callout.type,
+   *     dataCalloutType: callout.type.replace(/\s+/g, "-").toLowerCase(),
    *     open: callout.defaultFolded === undefined ? false : !callout.defaultFolded,
    *   },
    * })

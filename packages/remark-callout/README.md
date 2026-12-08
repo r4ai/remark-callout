@@ -131,29 +131,11 @@ yields:
    </div>
    ```
 
-   Now you can style the callouts using CSS. Following is an example of how you can style the callouts using Tailwind CSS:
+   Now you can style the callouts using CSS. Following is an example of how you can style the callouts using Tailwind CSS v4:
 
-   <https://github.com/r4ai/remark-callout/blob/40d857e9885d335ca0c688d6eb2755e54dd2567b/packages/website/src/pages/playground/_callout.css#L1-L384>
+   <https://github.com/r4ai/remark-callout/blob/main/packages/website/src/pages/playground/_callout.css>
 
-   To use the above CSS, you need to configure Astro's TailwindCSS integration to support nested syntax:
-
-   ```ts
-   // astro.config.ts
-   import { defineConfig } from 'astro/config';
-   import tailwind from '@astrojs/tailwind';
-
-   export default defineConfig({
-     integrations: [
-       tailwind({
-         // Example: Allow writing nested CSS declarations
-         // alongside Tailwind's syntax
-         nesting: true,
-       }),
-     ],
-   });
-   ```
-
-   cf. <https://docs.astro.build/en/guides/integrations-guide/tailwind/#nesting>
+   The above CSS uses nested syntax, which Tailwind CSS v4 supports out of the box, so no extra configuration is needed. Set up Tailwind CSS with the `@tailwindcss/vite` plugin as described in the [Astro guide](https://docs.astro.build/en/guides/styling/#tailwind), and import the CSS file in your layout or page. Since the file uses `@apply`, it starts with `@reference "tailwindcss";` so that it can be imported on its own.
 
    Or if you are using MDX, you can use custom components to style the callouts:
 
