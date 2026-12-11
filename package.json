@@ -34,7 +34,7 @@
     "@changesets/cli": "3.1.0",
     "@tsconfig/node16": "16.1.10",
     "@types/bun": "1.4.5",
-    "lefthook": "2.2.4",
+    "lefthook": "2.3.1",
     "rimraf": "6.1.4",
     "turbo": "2.11.13",
     "typescript": "6.0.3"
