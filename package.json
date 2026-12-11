@@ -32,7 +32,7 @@
     "@biomejs/biome": "2.6.10",
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.1.0",
-    "@tsconfig/node16": "16.1.10",
+    "@tsconfig/node18": "18.2.0",
     "@types/bun": "1.4.5",
     "lefthook": "2.3.1",
     "rimraf": "6.1.4",

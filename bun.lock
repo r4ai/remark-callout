@@ -8,7 +8,7 @@
         "@biomejs/biome": "2.6.10",
         "@changesets/changelog-github": "2.0.1",
         "@changesets/cli": "3.1.0",
-        "@tsconfig/node16": "16.1.10",
+        "@tsconfig/node18": "18.2.0",
         "@types/bun": "1.4.5",
         "lefthook": "2.3.1",
         "rimraf": "6.1.4",
@@ -697,7 +697,7 @@
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.5", "", { "dependencies": { "@tailwindcss/node": "4.3.5", "@tailwindcss/oxide": "4.3.5", "tailwindcss": "4.3.5" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ=="],
 
-    "@tsconfig/node16": ["@tsconfig/node16@16.1.10", "", {}, "sha512-gC97BKqPKPeIueEiXs1xdmlPlnX5NBwf95z2VXzR7+ff4O3nakPt0yBaCiuFDNUuVnJVrDs0GEbX+lUP4iyfWQ=="],
+    "@tsconfig/node18": ["@tsconfig/node18@18.2.0", "", {}, "sha512-yhxwIlFVSVcMym3O31HoMnRXpoenmpIxcj4Yoes2DUpe+xCJnA7ECQP1Vw889V0jTt/2nzvpLQ/UuMYCd3JPIg=="],
 
     "@turbo/darwin-64": ["@turbo/darwin-64@2.11.13", "", { "os": "darwin", "cpu": "x64" }, "sha512-5IT29i4j55E5O66+la7L8Y46ut7dFaNZqrgUIYYNtcpMt9Ql7aYnSQb/6tZ+prE2AfX1RBCAtRJE41txS2rG3w=="],
 
