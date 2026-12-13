@@ -36,7 +36,7 @@
     "@types/bun": "1.4.5",
     "lefthook": "2.3.1",
     "rimraf": "6.1.4",
-    "turbo": "2.11.13",
+    "turbo": "2.11.14",
     "typescript": "6.0.3"
   },
   "overrides": {
