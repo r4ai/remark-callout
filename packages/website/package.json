@@ -63,7 +63,7 @@
     "rehype-katex": "7.0.1",
     "remark-math": "6.0.0",
     "remark-typedoc-astro-link": "workspace:*",
-    "shiki": "4.6.0",
+    "shiki": "4.6.1",
     "tailwind-merge": "3.7.3",
     "tailwind-scrollbar": "4.0.2",
     "tailwind-variants": "4.1.0",
