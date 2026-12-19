@@ -1,5 +1,13 @@
 # @r4ai/remark-callout
 
+## 0.6.4
+
+### Patch Changes
+
+- [#457](https://github.com/r4ai/remark-callout/pull/457) [`3080364`](https://github.com/r4ai/remark-callout/commit/30803642593e7f3b55797faa3adc79f0d44a647c) Thanks [@r4ai](https://github.com/r4ai)! - Update outdated documentation: replace the Tailwind CSS v3 nesting setup in the README with Tailwind CSS v4 guidance, point the example CSS link at `main`, and fix the `@default` of the `root` option to show that `data-callout-type` is lowercased and spaces become hyphens.
+
+- [#453](https://github.com/r4ai/remark-callout/pull/453) [`0876a9c`](https://github.com/r4ai/remark-callout/commit/0876a9c0694ccc053592c0c802f1e8c04b1b8824) Thanks [@r4ai](https://github.com/r4ai)! - Avoid `Array.prototype.at()` so the plugin also runs on Node.js 16.0–16.5, as declared in `engines`.
+
 ## 0.6.3
 
 ### Patch Changes
