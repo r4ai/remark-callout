@@ -79,7 +79,7 @@
     "remark-math": "6.0.0",
     "remark-parse": "11.0.0",
     "remark-rehype": "11.1.2",
-    "rimraf": "6.1.5",
+    "rimraf": "6.1.6",
     "typescript": "6.0.3",
     "unified": "11.0.5",
     "vfile": "6.0.3",
