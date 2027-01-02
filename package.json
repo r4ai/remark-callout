@@ -40,7 +40,7 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "katex": "0.19.1"
+    "katex": "0.19.2"
   },
   "packageManager": "bun@1.5.0",
   "trustedDependencies": [
